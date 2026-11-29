@@ -121,7 +121,19 @@ The agent can get the FIX messages in two ways:
 | Development | One developer for 3 months (OfferZen 2026 salary data) | R144,600 once |
 | **First year** | 12 months of running cost plus development | **R249,100** |
 
-The language model cost assumes about 100 client conformance test reports a month, each checked with about 10 requests to the model of about 50,000 input tokens each (a token is a piece of a word, about 4 characters). That is 50 million tokens sent to the model and 2 million tokens written by it each month, at R4.1681 per million input tokens and R33.345 per million output tokens. The development cost uses OfferZen's 2026 average salary of R48,200 a month for a developer with four or more years of experience. It does not include writing the decoding code for the direct connection, which would add development time and cost. The price records and calculations are in Documents/Cost_Evidence.
+**How each estimate was worked out.** Each price below is the list price in the record saved in Documents/Cost_Evidence, multiplied by the amount of the service used.
+
+| Cost | Price in the record | Calculation | Why this plan |
+| --- | --- | --- | --- |
+| Database | R58.9039 a day | R58.9039 × 30.42 days × 2 databases | Two databases, so a second one is ready if the first fails. S2 is a small fixed-price size and holds the 2.17 million messages of the gold tables with room to spare. |
+| Language model | R4.1681 per million tokens sent to the model; R33.345 per million tokens it writes | 50 million × R4.1681 + 2 million × R33.345 | GPT-5 mini is among the lowest-priced models in Microsoft Foundry. A token is a piece of a word, about 4 characters. |
+| One key per analyst | R3.4259 an hour | R3.4259 × 730 hours | The rule that caps each key's tokens (`llm-token-limit`) is not available on the lowest-priced API Management plan, Consumption. Microsoft offers it on Developer, Basic, Basic v2, Standard, Standard v2 and Premium; Basic v2 is a low-priced plan on that list. |
+| Hosting | R1.6089 an hour | R1.6089 × 730 hours × 2 copies | Two copies of the agent, for the same reason as the two databases. P0v3 is the smallest Premium v3 size. |
+| Code repository | R100.04 per user a month | The first 5 users are free | A team of up to 5 pays nothing. |
+| Development | R48,200 a month, OfferZen's 2026 average for a developer with four or more years of experience | R48,200 × 3 months | One developer for 3 months. |
+| First year | — | R8,708.34 × 12 + R144,600 | — |
+
+The 50 million tokens sent and 2 million written assume about 100 client conformance test reports a month, each checked with about 10 requests to the model of about 50,000 tokens sent and 2,000 written. These are assumptions, not measurements; at ten times that use, the language model would cost about R2,750 a month. The plan sizes were chosen as the smallest judged enough for the load and were not tested on Azure. The 3 months of development is an estimate and does not include writing the decoding code for the direct connection. The older Basic plan of API Management also offers the token limit and was not priced.
 
 Sources, as of 25/11/2026: [Azure Retail Prices API](https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices), [Azure pricing calculator](https://azure.microsoft.com/en-us/pricing/calculator/), [Azure API Management token limit policy](https://learn.microsoft.com/azure/api-management/llm-token-limit-policy), [Azure DevOps pricing](https://azure.microsoft.com/en-us/pricing/details/devops/azure-devops-services/), [OfferZen developer salaries](https://www.offerzen.com/blog/software-developer-salary-south-africa).
 
