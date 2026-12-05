@@ -1,0 +1,24 @@
+# Supabase pauses a free project after 7 days with no requests.
+# This job downloads gold/manifest.json from the fix-data bucket every 3 days so the project receives a request.
+# It needs a repository secret named SUPABASE_PUBLISHABLE_KEY that holds the Supabase publishable key
+# (the same key typed into the "database key" box on the web page).
+name: Keep Supabase awake
+
+on:
+  schedule:
+    - cron: "0 6 */3 * *"   # 06:00 UTC on every third day of the month
+  workflow_dispatch:         # adds a "Run workflow" button on the Actions tab
+
+jobs:
+  request:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download gold/manifest.json from Supabase
+        env:
+          KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          status=$(curl -s -o /dev/null -w "%{http_code}" \
+            -H "apikey: $KEY" -H "Authorization: Bearer $KEY" \
+            "https://oftjypstiufmzblmtrom.supabase.co/storage/v1/object/authenticated/fix-data/gold/manifest.json")
+          echo "Supabase returned $status"
+          test "$status" = "200"
